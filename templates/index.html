@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Моя библиотека</title>
+</head>
+<body>
+    <h1>Список книг</h1>
+
+    <form method="GET" action="/">
+        <input type="text" name="q" placeholder="Поиск по названию..." value="{{ query }}">
+        <button type="submit">Найти</button>
+        {% if query %}
+            <a href="/">Сбросить</a>
+        {% endif %}
+    </form>
+    <br>
+
+    <a href="/add">Добавить новую книгу</a>
+    
+    <ul>
+        {% for book in books %}
+            <li>
+                <strong>{{ book.title }}</strong> — {{ book.author }}
+                <a href="/edit/{{ book.id }}">[Редактировать]</a>
+                <a href="/delete/{{ book.id }}" onclick="return confirm('Удалить?')">[Удалить]</a>
+            </li>
+        {% else %}
+            <p>Книг не найдено.</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>
